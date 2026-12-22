@@ -171,7 +171,7 @@ function draw(){
   const cy=ly+lhgt+66;
   x.font='600 46px '+F;track(x,v('country').toUpperCase(),W/2,cy,10);
   let lh=fit(x,v('name').toUpperCase(),w,400,112,56,150,1.15,SERIF);
-  let y=wrap(x,v('name').toUpperCase(),W/2,cy+88,w,lh);
+  let y=wrap(x,v('name').toUpperCase(),W/2,cy+42+lh/1.15*0.72,w,lh);
   const sub=[v('varietal'),v('process')].filter(Boolean).join('  ·  ').toUpperCase();
   lh=fit(x,sub,w,600,48,28,120,1.3);
   y=wrap(x,sub,W/2,y+14,w,lh);
