@@ -145,8 +145,8 @@ const LOGO='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA4QAAALPCAAAAAAfzVH8AA
 const logoImg=new Image();logoImg.onload=()=>draw();logoImg.src=LOGO;
 const SERIF='"Didot","Bodoni 72","Playfair Display","Times New Roman",serif';
 function fit(x,t,w,wt,max,min,maxH,k,fam){
-  fam=fam||F;let s=max;
-  for(;s>min;s-=2){x.font=wt+' '+s+'px '+fam;if(wrap(x,t,0,0,w,s*k,1)<=maxH)break}
+  fam=fam||F;let s=max;const ws=t.split(/\s+/).filter(Boolean);
+  for(;s>min;s-=2){x.font=wt+' '+s+'px '+fam;if(ws.every(q=>x.measureText(q).width<=w)&&wrap(x,t,0,0,w,s*k,1)<=maxH)break}
   x.font=wt+' '+s+'px '+fam;return s*k;
 }
 // 자간을 넓혀 가운데 정렬로 그리기 (프라다식 와이드 트래킹)
@@ -174,12 +174,12 @@ function draw(){
   const rows=Math.ceil(info.length/2),limit=rows>=2?990:rows===1?1080:1160;
   let top=ly+lhgt+33,y=null,lh;
   if(country){x.font='600 46px '+F;track(x,country,W/2,top+33,10);top+=75}
-  if(name){lh=fit(x,name,w,400,112,56,150,1.15,SERIF);y=wrap(x,name,W/2,top+lh/1.15*0.72,w,lh)}
-  if(sub){lh=fit(x,sub,w,600,48,28,120,1.3);y=wrap(x,sub,W/2,y===null?top+lh/1.3*0.72:y+14,w,lh)}
+  if(name){const nw=W-60;lh=fit(x,name,nw,400,140,40,200,1.15,SERIF);y=wrap(x,name,W/2,top+lh/1.15*0.72,nw,lh)}
+  if(sub){lh=fit(x,sub,w,600,48,24,70,1.3);y=wrap(x,sub,W/2,y===null?top+lh/1.3*0.72:y+14,w,lh)}
   if(fl){
     let fy;
-    if(y===null){fy=top+60;lh=fit(x,fl,w,700,76,34,limit-fy,1.35)}
-    else{x.fillRect(W/2-45,y+6,90,3);lh=fit(x,fl,w,700,76,34,limit-(y+84)-26,1.35);fy=y+54+lh/1.35*0.72}
+    if(y===null){fy=top+60;lh=fit(x,fl,w,700,52,30,limit-fy,1.35)}
+    else{x.fillRect(W/2-45,y+6,90,3);lh=fit(x,fl,w,700,52,30,limit-(y+84)-26,1.35);fy=y+54+lh/1.35*0.72}
     wrap(x,fl,W/2,fy,w,lh);
   }
   // 하단 정보: 입력한 것만, 마지막 줄이 항상 아래에 오도록 (1개면 가운데)
